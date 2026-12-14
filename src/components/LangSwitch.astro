@@ -1,0 +1,34 @@
+---
+import { localeLabels, locales, type Lang } from "../i18n/ui";
+import { pathForLocale } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  /** Accessible name for the group, already translated. */
+  label: string;
+}
+const { lang, label } = Astro.props;
+
+const links = locales.map((locale) => ({
+  locale,
+  text: localeLabels[locale],
+  href: pathForLocale(locale, Astro.url.pathname),
+  current: locale === lang,
+}));
+---
+
+<nav class="langswitch" aria-label={label}>
+  {
+    links.map((link) =>
+      link.current ? (
+        <span class="langswitch__link" aria-current="page" lang={link.locale}>
+          {link.text}
+        </span>
+      ) : (
+        <a class="langswitch__link" href={link.href} hreflang={link.locale} lang={link.locale}>
+          {link.text}
+        </a>
+      )
+    )
+  }
+</nav>

@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vista-upegui-xyz",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "vista.upegui.xyz",
+      "custom_domain": true
+    }
+  ]
+}

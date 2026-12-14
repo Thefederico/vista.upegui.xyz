@@ -1,0 +1,220 @@
+---
+import Base from "../layouts/Base.astro";
+import Mark from "./Mark.astro";
+import LangSwitch from "./LangSwitch.astro";
+import type { Lang } from "../i18n/ui";
+import { pathForLocale, useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const repo = "https://github.com/Thefederico/vista";
+const download = `${repo}/releases/latest`;
+---
+
+<Base title={t.meta.title} description={t.meta.description} lang={lang}>
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href={pathForLocale(lang, "/")} aria-label={t.nav.home}>
+        <Mark size={24} class="wordmark__mark" />
+        <span>Vista</span>
+      </a>
+      <nav class="nav__links" aria-label={t.nav.primary}>
+        <LangSwitch lang={lang} label={t.nav.language} />
+        <a class="link" href={repo}>{t.nav.source}</a>
+        <a class="btn btn--quiet" href={download}>{t.nav.download}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">{t.hero.title}</h1>
+          <p class="hero__lede">{t.hero.lede}</p>
+          <div class="hero__actions">
+            <a class="btn" href={download}>{t.hero.download}</a>
+            <a class="link link--strong" href={repo}>{t.hero.source}</a>
+          </div>
+        </div>
+        <figure class="hero__shot" data-slot="popover" data-kind="product">
+          <img
+            src="/brand/vista-popover.png"
+            width="752"
+            height="2366"
+            alt={t.hero.imageAlt}
+            fetchpriority="high"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="read" aria-labelledby="read-title">
+      <div class="container read__grid">
+        <div class="read__steps">
+          <h2 id="read-title">{t.read.title}</h2>
+          <ol class="read__list">
+            {t.read.steps.map((step) => (
+              <li class="step" data-y={step.y}>
+                <h3>{step.title}</h3>
+                <p>{step.line}</p>
+                <figure class="crop crop--inline" style={`--y: ${step.y}; --h: ${step.h}`}>
+                  <img src="/brand/vista-popover.png" width="752" height="2366" alt={step.alt} loading="lazy" />
+                </figure>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="read__rail">
+          <figure class="crop crop--pinned" data-kind="product" aria-hidden="true">
+            <img src="/brand/vista-popover.png" width="752" height="2366" alt="" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="modes" aria-labelledby="modes-title">
+      <div class="container">
+        <div class="modes__head">
+          <h2 id="modes-title">{t.modes.title}</h2>
+          <p>{t.modes.lede}</p>
+        </div>
+        <dl class="modes__grid">
+          {t.modes.items.map((mode) => (
+            <div class="mode">
+              <dt>{mode.name}</dt>
+              <dd class="mode__note">{mode.note}</dd>
+              <dd class="mode__item" aria-hidden="true">
+                <span class="status">
+                  <Mark size={16} class="status__mark" />
+                  {mode.quota && <span class="num">{mode.quota}</span>}
+                  {mode.tokens && <span class="num status__tokens">{mode.tokens}</span>}
+                  {mode.low && <span class="status__badge">{t.modes.low}</span>}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <div class="container sources__grid">
+        <h2 id="sources-title">{t.sources.title}</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">{t.sources.columns.agent}</th>
+              <th scope="col">{t.sources.columns.quota}</th>
+              <th scope="col">{t.sources.columns.tokensFrom}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.sources.rows.map((row) => (
+              <tr>
+                <th scope="row">
+                  {row.name}
+                  {row.tag && <span class="tag">{row.tag}</span>}
+                </th>
+                <td>
+                  {row.quota.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}
+                </td>
+                <td>
+                  {row.tokens.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="writes" aria-labelledby="writes-title">
+      <div class="container writes__grid">
+        <h2 id="writes-title">{t.writes.title}</h2>
+        <p class="writes__path"><code>~/Library/Application&nbsp;Support/Vista/vista-history.db</code></p>
+        <p class="writes__note">{t.writes.note}</p>
+      </div>
+    </section>
+
+    <section class="whatsnew" aria-labelledby="whatsnew-title">
+      <div class="container">
+        <div class="whatsnew__head">
+          <div>
+            <h2 id="whatsnew-title">{t.changelog.title}</h2>
+            <p>{t.changelog.lede}</p>
+          </div>
+          <a class="link link--strong" href={`${repo}/blob/main/CHANGELOG.md`}>{t.changelog.link}</a>
+        </div>
+        <dl class="whatsnew__grid">
+          {t.changelog.items.map((item) => (
+            <div class="whatsnew__item">
+              <dt>
+                <span class="tag whatsnew__ver">{item.version}</span>
+                <span>{item.title}</span>
+              </dt>
+              <dd>{item.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="get" id="download" aria-labelledby="get-title">
+      <div class="container get__grid">
+        <div class="get__main">
+          <h2 id="get-title">{t.get.title}</h2>
+          <a class="btn" href={download}>{t.get.download}</a>
+          <dl class="get__facts">
+            {t.get.facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="get__source">
+          <h3>{t.get.build.title}</h3>
+          <p>{t.get.build.note.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}</p>
+          <pre class="code" aria-label="Terminal commands"><code>git clone {repo}
+cd vista
+./scripts/run.sh</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <a class="wordmark wordmark--small" href={pathForLocale(lang, "/")} aria-label={t.nav.home}>
+        <Mark size={20} class="wordmark__mark" />
+        <span>Vista</span>
+      </a>
+      <ul class="foot__links">
+        <li><a class="link" href={repo}>{t.foot.github}</a></li>
+        <li><a class="link" href={`${repo}/releases`}>{t.foot.releases}</a></li>
+        <li><a class="link" href={`${repo}/blob/main/CHANGELOG.md`}>{t.foot.changelog}</a></li>
+        <li><a class="link" href={`${repo}/blob/main/LICENSE`}>{t.foot.licence}</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const rail = document.querySelector<HTMLElement>(".crop--pinned");
+    const steps = document.querySelectorAll<HTMLElement>(".step");
+    if (rail && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) if (e.isIntersecting) rail.style.setProperty("--y", (e.target as HTMLElement).dataset.y ?? "404");
+        },
+        { rootMargin: "-45% 0px -45% 0px" }
+      );
+      steps.forEach((s) => io.observe(s));
+    }
+  </script>
+</Base>
