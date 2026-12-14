@@ -1,0 +1,15 @@
+[
+ {
+  "project": "vista.upegui.xyz",
+  "theme": "custom",
+  "brand": "Vista Design System (Stitch 17676544436984451341)",
+  "genre": "modern-minimal",
+  "job": "try",
+  "axes": "dark/grotesk-sans/cool",
+  "posture": "restrained",
+  "fingerprint": "split-hero-product / sticky-scroll-read / hairline-2col-spec / table / 12col-callout / split-download",
+  "sloplint": "0 FAIL 0 REFLEX 0 WARN",
+  "date": "2026-12-13",
+  "mode": "build"
+ }
+]
